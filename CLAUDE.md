@@ -14,5 +14,5 @@ Educational web app: a guided course that builds an 8-bit calculator from AND/OR
 ## Design
 PCB board (solder-mask green, copper traces that glow when carrying 1) next to an engineer's computation pad (pale green grid paper). Fonts: IBM Plex Sans Condensed (labels, headings) and Atkinson Hyperlegible Next (prose). Not a puzzle: wrong moves are simply not accepted, and every step has a "do it for me".
 
-## Checking UI changes
-Screenshot with the shared headless Chromium (see ~/.claude/CLAUDE.md) and Mosswick's playwright-core.
+## Deploy
+Pushing to `main` deploys to https://bitbybit.benratkey.com once CI passes. See `deploy/DEPLOY.md`. Check UI changes with screenshots before pushing.
