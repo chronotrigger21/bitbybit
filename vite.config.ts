@@ -4,5 +4,8 @@ import preact from '@preact/preset-vite';
 export default defineConfig({
   base: './',
   plugins: [preact()],
+  // Reachable as http://masamune:5173 over the tailnet.
+  server: { allowedHosts: ['masamune'] },
+  preview: { allowedHosts: ['masamune'] },
   test: { environment: 'node' },
 });
