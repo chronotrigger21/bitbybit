@@ -25,5 +25,11 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "license": "MIT",
+  "homepage": "https://bitbybit.benratkey.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chronotrigger21/bitbybit.git"
   }
 }

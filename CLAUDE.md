@@ -15,4 +15,4 @@ Educational web app: a guided course that builds an 8-bit calculator from AND/OR
 PCB board (solder-mask green, copper traces that glow when carrying 1) next to an engineer's computation pad (pale green grid paper). Fonts: IBM Plex Sans Condensed (labels, headings) and Atkinson Hyperlegible Next (prose). Not a puzzle: wrong moves are simply not accepted, and every step has a "do it for me".
 
 ## Deploy
-Pushing to `main` deploys to https://bitbybit.benratkey.com once CI passes. See `deploy/DEPLOY.md`. Check UI changes with screenshots before pushing.
+Public repo (MIT): `chronotrigger21/bitbybit`. Pushing to `main` deploys to https://bitbybit.benratkey.com once CI passes. See `deploy/DEPLOY.md`. Check UI changes with screenshots before pushing.
