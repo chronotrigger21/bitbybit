@@ -1,7 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Circuit, NodeDef, WireDef } from '../sim/types';
 import { readPin, type Compiled, type Registry } from '../sim/compile';
-import { bounds, endpointKey, GUTTER, layoutCircuit, loosePath, type NodeGeom, type Port, wirePath } from './geometry';
+import { bounds, endpointKey, gatePath, GUTTER, layoutCircuit, loosePath, type NodeGeom, type Port, wirePath } from './geometry';
+
+export { gatePath };
 
 export interface Sim {
   compiled: Compiled;
@@ -280,25 +282,6 @@ function bezierMid(a: Port, b: Port) {
 }
 
 // ---------------------------------------------------------------- shapes
-
-export function gatePath(shape: string, x: number, y: number, w: number, h: number) {
-  switch (shape) {
-    case 'and':
-      return `M${x},${y} H${x + w - h / 2} A${h / 2},${h / 2} 0 0 1 ${x + w - h / 2},${y + h} H${x} Z`;
-    case 'or':
-      return `M${x},${y} Q${x + w * 0.55},${y} ${x + w},${y + h / 2} Q${x + w * 0.55},${y + h} ${x},${y + h} Q${x + w * 0.25},${y + h / 2} ${x},${y} Z`;
-    case 'xor': {
-      const o = 7;
-      return `M${x + o},${y} Q${x + o + (w - o) * 0.55},${y} ${x + w},${y + h / 2} Q${x + o + (w - o) * 0.55},${y + h} ${x + o},${y + h} Q${x + o + (w - o) * 0.25},${y + h / 2} ${x + o},${y} Z M${x},${y} Q${x + (w - o) * 0.25},${y + h / 2} ${x},${y + h}`;
-    }
-    case 'not':
-      return `M${x},${y} L${x + w - 10},${y + h / 2} L${x},${y + h} Z`;
-    case 'mux':
-      return `M${x},${y} L${x + w},${y + 14} L${x + w},${y + h - 14} L${x},${y + h} Z`;
-    default:
-      return `M${x},${y} h${w} v${h} h${-w} Z`;
-  }
-}
 
 function Footprint({ g, reg, current, hot }: { g: NodeGeom; reg: Registry; current: boolean; hot: boolean }) {
   const n = g.node;

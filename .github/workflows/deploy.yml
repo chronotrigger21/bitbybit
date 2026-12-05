@@ -37,4 +37,6 @@ jobs:
 
       - name: Check the live site
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: curl -fsS https://bitbybit.benratkey.com/ | grep -q 'Bit by Bit'
+        run: |
+          curl -fsS https://bitbybit.benratkey.com/ | grep -q 'Bit by Bit'
+          curl -fsS https://bitbybit.benratkey.com/app/ | grep -q 'Bit by Bit'

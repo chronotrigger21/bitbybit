@@ -50,8 +50,11 @@ The simulator is real. Each chip is a netlist of the chips before it, and `src/s
 src/sim/        data model and gate-level compiler/evaluator
 src/circuits/   every chip's netlist and board layout, and the lesson scripts
 src/ui/         board (SVG), parts bin, look-inside view, explainers, calculator
+src/landing/    the landing page and its zoom-out animation (canvas, drawn from the real circuits)
 tests/          chip arithmetic checks and lesson-script consistency checks
 ```
+
+The site has two pages: the landing page at `/` (`index.html`) and the course at `/app/` (`app/index.html`). The landing page's animation is drawn from the same netlists and layouts as the course, and every lit wire is a real signal from the calculator working out 12 × 12.
 
 Built with [Preact](https://preactjs.com), [Vite](https://vite.dev) and TypeScript. There's no backend: progress is saved in your browser.
 
@@ -59,7 +62,7 @@ Built with [Preact](https://preactjs.com), [Vite](https://vite.dev) and TypeScri
 
 ```sh
 npm ci
-npm run dev      # http://localhost:5173
+npm run dev      # landing page at http://localhost:5173, course at /app/
 npm test
 npm run build    # static site in dist/
 ```

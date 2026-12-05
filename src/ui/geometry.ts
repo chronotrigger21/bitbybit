@@ -213,3 +213,22 @@ export function bounds(geoms: Iterable<NodeGeom>, pad = 36, minW = 860, minH = 5
   const h = Math.max(y1 - y0 + pad * 2, minH);
   return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
 }
+
+export function gatePath(shape: string, x: number, y: number, w: number, h: number) {
+  switch (shape) {
+    case 'and':
+      return `M${x},${y} H${x + w - h / 2} A${h / 2},${h / 2} 0 0 1 ${x + w - h / 2},${y + h} H${x} Z`;
+    case 'or':
+      return `M${x},${y} Q${x + w * 0.55},${y} ${x + w},${y + h / 2} Q${x + w * 0.55},${y + h} ${x},${y + h} Q${x + w * 0.25},${y + h / 2} ${x},${y} Z`;
+    case 'xor': {
+      const o = 7;
+      return `M${x + o},${y} Q${x + o + (w - o) * 0.55},${y} ${x + w},${y + h / 2} Q${x + o + (w - o) * 0.55},${y + h} ${x + o},${y + h} Q${x + o + (w - o) * 0.25},${y + h / 2} ${x + o},${y} Z M${x},${y} Q${x + (w - o) * 0.25},${y + h / 2} ${x},${y + h}`;
+    }
+    case 'not':
+      return `M${x},${y} L${x + w - 10},${y + h / 2} L${x},${y + h} Z`;
+    case 'mux':
+      return `M${x},${y} L${x + w},${y + 14} L${x + w},${y + h - 14} L${x},${y + h} Z`;
+    default:
+      return `M${x},${y} h${w} v${h} h${-w} Z`;
+  }
+}

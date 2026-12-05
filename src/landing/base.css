@@ -1,0 +1,131 @@
+:root {
+  --pcb: #0f3b2e;
+  --pcb-deep: #0a2c22;
+  --pcb-edge: #072118;
+  --silk: #e7eee3;
+  --silk-dim: rgba(231, 238, 227, 0.62);
+  --silk-faint: rgba(231, 238, 227, 0.16);
+  --trace: #9a6a3c;
+  --signal: #ffd36a;
+  --led: #ff4a36;
+  --paper: #e4ecd8;
+  --paper-2: #d9e4ca;
+  --rule: #c3d3b0;
+  --ink: #1d2b23;
+  --ink-soft: #4b5c51;
+  --ink-btn: #154a37;
+  --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --cond: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--pcb-edge);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.lp-logo path,
+.lp-logo line {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.6;
+}
+.lp-logo circle {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.2;
+}
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 9px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 19px;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.lp-btn.primary {
+  background: var(--signal);
+  color: #1d1a0e;
+  box-shadow: 0 0 0 0 rgba(255, 211, 106, 0.4), 0 10px 30px -12px rgba(255, 196, 70, 0.6);
+}
+.lp-btn.primary:hover {
+  background: #ffdf8f;
+}
+.lp-btn.primary:active {
+  transform: translateY(1px);
+}
+.lp-btn.quiet {
+  color: var(--silk);
+  border-color: rgba(231, 238, 227, 0.35);
+}
+.lp-btn.quiet:hover {
+  border-color: var(--silk);
+}
+.lp-btn.ink {
+  background: var(--ink-btn);
+  color: #f2f6ec;
+  box-shadow: none;
+}
+.lp-btn.ink:hover {
+  background: #0e3929;
+}
+.lp-btn.ink-quiet {
+  color: var(--ink-btn);
+  border-color: var(--ink-btn);
+}
+.lp-btn.ink-quiet:hover {
+  background: rgba(21, 74, 55, 0.08);
+}
+.board-bg {
+  background-color: var(--pcb);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(231, 238, 227, 0.07) 1px, transparent 1.4px),
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.05), transparent 70%);
+  background-size: 22px 22px, 100% 100%;
+}
+.paper-bg {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+.tabnum {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
