@@ -40,3 +40,54 @@ jobs:
         run: |
           curl -fsS https://bitbybit.benratkey.com/ | grep -q 'Bit by Bit'
           curl -fsS https://bitbybit.benratkey.com/app/ | grep -q 'Bit by Bit'
+
+  # Auto-merge Dependabot PRs that only touch dev tooling (policy agreed 2026-12-08):
+  # patch/minor npm bumps where every updated package is dev-only in the lockfile
+  # ("dev": true), after the tests above pass. Everything else (runtime deps, majors,
+  # GitHub Actions, pip) waits for a human. A merge made with GITHUB_TOKEN does not
+  # trigger the push workflow, so it doesn't deploy; the change ships with the next deploy.
+  dependabot-automerge:
+    needs: build
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge if dev-only patch/minor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          DEPS_JSON: ${{ steps.meta.outputs.updated-dependencies-json }}
+        run: |
+          set -euo pipefail
+          case "$UPDATE_TYPE" in
+            version-update:semver-patch|version-update:semver-minor) ;;
+            *) echo "Update type '$UPDATE_TYPE': leaving for review."; exit 0 ;;
+          esac
+          case "$ECOSYSTEM" in
+            npm|npm_and_yarn) ;;
+            *) echo "Ecosystem '$ECOSYSTEM': leaving for review."; exit 0 ;;
+          esac
+          ok=yes
+          while IFS=$'\t' read -r dir name; do
+            lock="./${dir#/}/package-lock.json"
+            verdict=$(jq -r --arg n "$name" '
+              [.packages | to_entries[]
+                | select(.key == "node_modules/" + $n or (.key | endswith("/node_modules/" + $n)))]
+              | if length == 0 then "missing"
+                elif all(.value.dev == true) then "dev"
+                else "runtime" end' "$lock")
+            echo "$name in $lock: $verdict"
+            [ "$verdict" = dev ] || ok=no
+          done < <(jq -r '.[] | "\(.directory)\t\(.dependencyName)"' <<<"$DEPS_JSON")
+          if [ "$ok" = yes ]; then
+            gh pr merge --squash --delete-branch "$PR_URL"
+          else
+            echo "Touches runtime (or unknown) packages: leaving for review."
+          fi
