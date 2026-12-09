@@ -1,0 +1,34 @@
+# Dependabot: weekly grouped updates (minor/patch grouped; majors come one per PR).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: America/Los_Angeles
+    # Wait a few days after a release before proposing it (supply-chain safety).
+    # Security updates ignore this and arrive as soon as an advisory is published.
+    cooldown:
+      default-days: 5
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      prod-dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: America/Los_Angeles
+    cooldown:
+      default-days: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
